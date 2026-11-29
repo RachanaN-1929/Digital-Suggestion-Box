@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Suggestion Box</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <h2>Digital Suggestion Box</h2>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="#about">About</a>
+            <a href="/login">Login</a>
+            <a href="/register">Register</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>Your Voice, Our Responsibility</h1>
+
+        <p>
+            Share your complaints and suggestions to help
+            improve your local community.
+        </p>
+
+        <a href="/login" class="btn">Submit a Complaint</a>
+    </section>
+
+    <section id="about" class="about">
+        <h2>About Our Project</h2>
+        <p>
+            Digital Suggestion Box is an online platform that
+            allows citizens to report local problems and track
+            their complaints easily.
+        </p>
+    </section>
+
+</body>
+</html>

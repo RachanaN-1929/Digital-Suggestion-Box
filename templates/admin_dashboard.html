@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Government Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <h2>Digital Suggestion Box - Government Admin</h2>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    <section class="dashboard">
+        <h1>Government Admin Dashboard</h1>
+        <p>View citizen complaints and manage their progress.</p>
+    </section>
+
+    <section class="complaints">
+        <h2>All Citizen Complaints</h2>
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Citizen ID</th>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Location</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Update Status</th>
+                <th>Image</th>
+            </tr>
+
+            {% for complaint in complaints %}
+            <tr>
+                <td>{{ complaint.complaint_id }}</td>
+                <td>{{ complaint.user_id }}</td>
+                <td>{{ complaint.title }}</td>
+                <td>{{ complaint.category }}</td>
+                <td>{{ complaint.location }}</td>
+                <td>{{ complaint.submitted_at }}</td>
+                <td>{{ complaint.status }}</td>
+                <td>
+    <form action="/update_status/{{ complaint.complaint_id }}" method="POST">
+        <select name="status">
+            <option value="Pending">Pending</option>
+            <option value="Under Review">Under Review</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Resolved">Resolved</option>
+        </select>
+
+        <button type="submit">Update</button>
+    </form>
+    <td>
+    {% if complaint.image_path %}
+        <img src="{{ url_for('uploaded_file', filename=complaint.image_path) }}" width="100">
+    {% else %}
+        No image
+    {% endif %}
+</td>
+</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="9">No complaints submitted yet.</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </section>
+
+</body>
+</html>

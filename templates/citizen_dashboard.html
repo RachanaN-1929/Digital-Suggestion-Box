@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Citizen Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <h2>Digital Suggestion Box</h2>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    <section class="dashboard">
+        <h1>Welcome, {{ user_name }}!</h1>
+        <p>Manage your complaints and track their progress.</p>
+
+        <a href="/submit_complaint" class="btn">Submit New Complaint</a>
+    </section>
+
+    <section class="complaints">
+        <h2>My Complaints</h2>
+
+        <table>
+            <tr>
+                <th>Complaint ID</th>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Image</th>
+            </tr>
+
+            {% for complaint in complaints %}
+            <tr>
+                <td>{{ complaint.complaint_id }}</td>
+                <td>{{ complaint.title }}</td>
+                <td>{{ complaint.category }}</td>
+                <td>{{ complaint.submitted_at }}</td>
+                <td>{{ complaint.status }}</td>
+                <td>
+    {% if complaint.image_path %}
+        <img src="{{ url_for('uploaded_file', filename=complaint.image_path) }}" width="100">
+    {% else %}
+        No image
+    {% endif %}
+</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6">No complaints submitted yet.</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </section>
+
+</body>
+</html>

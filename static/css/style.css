@@ -1,0 +1,233 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f7fc;
+    color: #333;
+}
+
+/* Navigation Bar */
+.navbar {
+    background-color: #174a7e;
+    color: white;
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar h2 {
+    font-size: 24px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 16px;
+}
+
+.nav-links a:hover {
+    color: #ffd166;
+}
+
+/* Welcome Section */
+.hero {
+    text-align: center;
+    padding: 110px 20px;
+    background-color: #e2efff;
+}
+
+.hero h1 {
+    font-size: 42px;
+    color: #174a7e;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.btn {
+    display: inline-block;
+    background-color: #174a7e;
+    color: white;
+    padding: 14px 28px;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.btn:hover {
+    background-color: #0d3155;
+}
+
+/* About Section */
+.about {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.about h2 {
+    color: #174a7e;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.about p {
+    font-size: 17px;
+    max-width: 750px;
+    margin: auto;
+    line-height: 1.7;
+}
+
+/* Registration Form */
+
+.form-container {
+    background-color: white;
+    width: 420px;
+    max-width: 95%;
+    margin: 50px auto;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.form-container h1 {
+    color: #174a7e;
+    font-size: 28px;
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+.form-container p {
+    text-align: center;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.form-container label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: bold;
+}
+
+.form-container input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.form-container button {
+    width: 100%;
+    padding: 13px;
+    background-color: #174a7e;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.form-container button:hover {
+    background-color: #0d3155;
+}
+
+.form-container a {
+    color: #174a7e;
+    text-decoration: none;
+}
+
+/* Dashboard Styling */
+
+.dashboard {
+    text-align: center;
+    padding: 60px 20px;
+    background-color: #e2efff;
+}
+
+.dashboard h1 {
+    color: #174a7e;
+    margin-bottom: 15px;
+}
+
+.dashboard p {
+    margin-bottom: 25px;
+}
+
+/* Complaints Table */
+
+.complaints {
+    padding: 40px 5%;
+    text-align: center;
+    overflow-x: auto;
+}
+
+.complaints h2 {
+    color: #174a7e;
+    margin-bottom: 25px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 14px;
+    text-align: center;
+}
+
+th {
+    background-color: #174a7e;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background-color: #f2f6fc;
+}
+
+/* Textarea and Dropdown */
+
+.form-container textarea,
+.form-container select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+}
+
+.form-container textarea {
+    resize: vertical;
+}
+
+/* Mobile Friendly */
+
+@media (max-width: 600px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links a {
+        margin: 8px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+}

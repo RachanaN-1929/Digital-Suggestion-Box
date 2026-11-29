@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Complaint</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="form-container">
+
+        <h1>Submit a Complaint</h1>
+        <p>Report a local problem to the authorities.</p>
+
+        <form action="/submit_complaint" method="POST" enctype="multipart/form-data">
+
+            <label>Complaint Title</label>
+            <input type="text" name="title" placeholder="Enter complaint title" required>
+
+            <label>Description</label>
+            <textarea name="description" placeholder="Describe your problem" rows="5" required></textarea>
+
+            <label>Complaint Category</label>
+            <select name="category" required>
+                <option value="">Select a category</option>
+                <option value="Road Maintenance">Road Maintenance</option>
+                <option value="Water Supply">Water Supply</option>
+                <option value="Waste Management">Waste Management</option>
+                <option value="Sanitation and Drainage">Sanitation and Drainage</option>
+                <option value="Streetlights">Streetlights</option>
+            </select>
+
+            <label>Location</label>
+            <input type="text" name="location" placeholder="Enter problem location" required>
+
+            <label>Upload Image (Optional)</label>
+            <input type="file" name="image" accept="image/*">
+
+            <button type="submit">Submit Complaint</button>
+
+        </form>
+
+        <a href="/citizen_dashboard">Back to Dashboard</a>
+
+    </div>
+
+</body>
+</html>
